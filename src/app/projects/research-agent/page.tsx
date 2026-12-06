@@ -73,14 +73,21 @@ export default function ResearchAgentPage() {
         <section className="grid grid-cols-1 items-start gap-12 pb-10 pt-32 sm:pt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-14">
           <div>
             <Link
+              href="/#work"
+              className="simple-only intro inline-flex items-center gap-2 font-mono text-xs text-faint transition-colors hover:text-accent"
+              style={{ "--i": 0 } as CSSProperties}
+            >
+              ← selected work
+            </Link>
+            <Link
               href="/#projects"
-              className="intro inline-flex items-center gap-2 font-mono text-xs text-faint transition-colors hover:text-accent"
+              className="full-only intro inline-flex items-center gap-2 font-mono text-xs text-faint transition-colors hover:text-accent"
               style={{ "--i": 0 } as CSSProperties}
             >
               ← projects / <span className="text-accent">featured</span>
             </Link>
             <p
-              className="intro mt-6 font-mono text-xs uppercase tracking-[0.2em] text-faint"
+              className="intro mt-6 font-mono text-xs text-faint"
               style={{ "--i": 1 } as CSSProperties}
             >
               research-agent · local multi-agent RAG · python 3.11+
@@ -143,7 +150,7 @@ export default function ResearchAgentPage() {
                 <p className="font-display text-4xl font-bold tabular-nums tracking-tight text-fg">
                   {h.value}
                 </p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.15em] text-accent">
+                <p className="mt-1 font-mono text-[11px] text-accent">
                   {h.label}
                 </p>
               </div>
@@ -511,7 +518,7 @@ function Chapter({
     <section id={id} className="scroll-mt-24 pt-20 sm:pt-24">
       <Reveal>
         <div className="mb-8 border-t border-line-bright pt-6">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
+          <p className="font-mono text-xs text-accent">
             <span className="mr-2.5 text-faint">{n}</span>
             {eyebrow}
           </p>

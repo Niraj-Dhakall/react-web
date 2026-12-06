@@ -20,7 +20,7 @@
   --color-line-bright: #2e3a4a; /* hover hairline */
   --color-fg: #e7ecf3; /* primary text */
   --color-mut: #8b95a7; /* secondary text */
-  --color-faint: #5c6675; /* tertiary text */
+  --color-faint: #7a8494; /* tertiary text — 4.8:1 on raised, 5.1:1 on ink */
   --color-accent: #f5a524; /* sonar amber */
   --color-accent-soft: #ffc964;
   --color-ok: #4ade80; /* availability signal only */
@@ -59,7 +59,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 /* thin, quiet scrollbars on the media strips */
@@ -143,14 +142,18 @@ body {
   }
 
   /* Scroll reveal — fires once, marketing surface only */
+  /* Hidden only once the head script has marked JS as running, so a
+     visitor without JS still reads every section. */
   .reveal {
-    opacity: 0;
-    transform: translateY(14px);
     transition:
       opacity 600ms var(--ease-out-strong),
       transform 600ms var(--ease-out-strong);
   }
-  .reveal[data-visible="true"] {
+  html[data-js] .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  html[data-js] .reveal[data-visible="true"] {
     opacity: 1;
     transform: none;
   }
@@ -218,30 +221,6 @@ body {
     }
   }
 
-  /* Availability signal */
-  .pulse-dot {
-    position: relative;
-  }
-  .pulse-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    background: var(--color-ok);
-    animation: pulse-ring 2.4s var(--ease-out-strong) infinite;
-  }
-  @keyframes pulse-ring {
-    0% {
-      transform: scale(1);
-      opacity: 0.6;
-    }
-    70%,
-    100% {
-      transform: scale(2.4);
-      opacity: 0;
-    }
-  }
-
   /* Rotating role text — blur masks the crossfade seam */
   .rotor {
     display: inline-block;
@@ -286,8 +265,10 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  html[data-js] .reveal {
     transform: none;
+  }
+  .reveal {
     transition: opacity 200ms ease;
   }
   .intro {
@@ -300,10 +281,6 @@ body {
     transition: opacity 150ms ease;
     transform: none;
     filter: none;
-  }
-  .pulse-dot::after {
-    animation: none;
-    opacity: 0;
   }
   .hl-sweep {
     animation: none;
@@ -328,4 +305,17 @@ body {
   .ticks::after {
     transition: none;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Recruiter view (default) vs full view                              */
+/*  <html data-view> is set by a head script before first paint, so    */
+/*  there is no flash. With no attribute, the recruiter view shows.    */
+/* ------------------------------------------------------------------ */
+
+html:not([data-view="full"]) .full-only {
+  display: none !important;
+}
+html[data-view="full"] .simple-only {
+  display: none !important;
 }

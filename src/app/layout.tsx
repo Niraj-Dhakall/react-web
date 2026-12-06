@@ -55,8 +55,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       className={`${bricolage.variable} ${instrument.variable} ${splineMono.variable}`}
+      suppressHydrationWarning
     >
       <body className="antialiased">
+        {/* Runs before first paint: marks JS as available and picks the
+            recruiter (default) or full view from ?view= or the last choice. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=document.documentElement;d.setAttribute('data-js','');var v=new URLSearchParams(location.search).get('view');if(!v){try{v=localStorage.getItem('view')}catch(e){}}d.setAttribute('data-view',v==='full'?'full':'simple')}catch(e){}})()`,
+          }}
+        />
         {children}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-RWZ0R1L5BX"

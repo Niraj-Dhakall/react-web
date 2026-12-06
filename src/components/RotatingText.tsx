@@ -19,6 +19,9 @@ export function RotatingText({ words }: { words: string[] }) {
 
   useEffect(() => {
     if (words.length < 2) return;
+    // Auto-rotating text never stops on its own, so it stays still when the
+    // visitor asks for reduced motion.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const clear = () => {
       timers.current.forEach(clearTimeout);

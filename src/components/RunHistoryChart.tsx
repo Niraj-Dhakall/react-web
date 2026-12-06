@@ -131,12 +131,12 @@ export function RunHistoryChart() {
       </div>
 
       <details className="mt-3">
-        <summary className="cursor-pointer font-mono text-[11px] uppercase tracking-[0.2em] text-faint hover:text-accent">
+        <summary className="cursor-pointer font-mono text-[11px] text-faint hover:text-accent">
           table view
         </summary>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[560px] text-[12px]">
-            <thead className="text-left font-mono text-[10.5px] uppercase tracking-wider text-faint">
+            <thead className="text-left font-mono text-[10.5px] text-faint">
               <tr>
                 <th className="py-1.5 pr-3 font-normal">run</th>
                 <th className="py-1.5 pr-3 font-normal">change</th>

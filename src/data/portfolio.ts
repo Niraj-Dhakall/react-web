@@ -62,7 +62,6 @@ export const profile = {
   photo: { src: "/images/IMG_0195.jpg", alt: "Niraj Dhakal" },
   socials: [
     { label: "GitHub", href: "https://github.com/Niraj-Dhakall" },
-    // TODO: add your LinkedIn URL
     { label: "LinkedIn", href: "https://www.linkedin.com/in/nirajdhakal26/" },
   ] satisfies LinkItem[],
 };
@@ -76,7 +75,7 @@ export const experience: Entry[] = [
     slug: "dogwood",
     title: "Software Engineer",
     org: "Dogwood Gaming",
-    date: "Jan 2025 — Present",
+    date: "Jan 2025 — Nov 2026",
     items: [
       "Owned end-to-end design and implementation of an LLM-powered chatbot subsystem for a production AI marketing platform, as one of three student engineers with no senior engineering oversight, boosting social media metrics by 6%.",
 
@@ -224,7 +223,6 @@ export const projects: Entry[] = [
       },
     ],
     media: [
-      // ↓ Replace these placeholders with real screenshots / a screen recording
       {
         type: "image",
         src: "/media/localstream/localStreamdemo.gif",
@@ -352,3 +350,80 @@ export const education = {
   coursework:
     "Data Structures, Operating Systems, Artificial Intelligence, Machine Learning, Malware Analysis, C++ and Python Programming",
 };
+
+/* ------------------------------------------------------------------ */
+/*  Recruiter view — the three things to read if you only read three.  */
+/*  Every number here comes from the full entries above.               */
+/* ------------------------------------------------------------------ */
+
+export type Highlight = {
+  slug: string;
+  title: string;
+  role: string;
+  date: string;
+  summary: string;
+  points: string[];
+  stats: [string, string][];
+  tags: string[];
+  link?: LinkItem;
+};
+
+export const recruiterHighlights: Highlight[] = [
+  {
+    slug: "dogwood",
+    title: "Dogwood Gaming",
+    role: "Software Engineer",
+    date: "Jan 2025 — Nov 2026",
+    summary:
+      "Owned the LLM chatbot for a production AI marketing platform, as one of three student engineers with no senior oversight.",
+    points: [
+      "Retrieval over game docs and competitor data with PostgreSQL hybrid full-text and trigram search.",
+      "Cut query latency from 5+ minutes to 5 seconds by moving from CPU-only local inference to a hosted LLM API.",
+      "Moved auth from localStorage to HTTP-only JWT cookies across 16+ REST endpoints.",
+    ],
+    stats: [
+      ["5 s", "query latency, from 5+ min"],
+      ["16+", "endpoints secured"],
+      ["+6%", "social media metrics"],
+    ],
+    tags: ["Go", "React", "PostgreSQL", "RAG", "Docker"],
+  },
+  {
+    slug: "research-agent",
+    title: "Research Agent",
+    role: "Project",
+    date: "2026",
+    summary:
+      "A local research system where a planner, parallel workers and a synthesizer produce cited answers, measured on a hand-curated golden set with LLM-as-judge.",
+    points: [
+      "Dense, BM25 and hybrid retrieval compared head to head; BM25 won and became the default.",
+      "A deterministic citation check guards against answers that lose their sources.",
+    ],
+    stats: [
+      ["1.000", "recall@5"],
+      ["1.000", "citation score"],
+      ["0.875", "accuracy"],
+      ["32", "unit tests"],
+    ],
+    tags: ["Python", "RAG", "BM25", "LLM-as-judge"],
+    link: { label: "Full write-up", href: "/projects/research-agent" },
+  },
+  {
+    slug: "localstream",
+    title: "LocalStream",
+    role: "Project",
+    date: "Jan 2026",
+    summary:
+      "Peer-to-peer screen sharing over the local network. WebRTC carries the media; a Go WebSocket server handles only signaling.",
+    points: [
+      "Scaled from 1-to-1 to 1-to-many while keeping direct P2P media paths.",
+      "Thread-safe room management with sync.RWMutex for concurrent connections.",
+    ],
+    stats: [
+      ["5+", "concurrent viewers"],
+      ["P2P", "media path, server only signals"],
+    ],
+    tags: ["Go", "WebRTC", "WebSockets", "Next.js", "Docker"],
+    link: { label: "GitHub", href: "https://github.com/Niraj-Dhakall/local-stream" },
+  },
+];

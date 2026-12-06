@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { MediaGallery } from "@/components/MediaGallery";
@@ -16,8 +17,10 @@ import {
   experience,
   profile,
   projects,
+  recruiterHighlights,
   skills,
   type Entry,
+  type Highlight,
 } from "@/data/portfolio";
 
 export default function Home() {
@@ -29,7 +32,25 @@ export default function Home() {
         <Hero />
 
         {/* ------------------------------------------------------------ */}
-        <section id="experience" className="scroll-mt-28 py-20 sm:py-24">
+        {/* Recruiter view: the three things worth reading */}
+        <section id="work" className="simple-only scroll-mt-28 py-20 sm:py-24">
+          <Reveal>
+            <SectionLabel meta="03">selected work</SectionLabel>
+          </Reveal>
+          <div className="mt-12 grid grid-cols-1 gap-8">
+            {recruiterHighlights.map((h, i) => (
+              <Reveal key={h.slug} delay={Math.min(i, 2) * 80}>
+                <HighlightCard highlight={h} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------ */}
+        <section
+          id="experience"
+          className="full-only scroll-mt-28 py-20 sm:py-24"
+        >
           <Reveal>
             <SectionLabel meta={String(experience.length).padStart(2, "0")}>
               experience
@@ -49,7 +70,7 @@ export default function Home() {
         </section>
 
         {/* ------------------------------------------------------------ */}
-        <section id="projects" className="scroll-mt-28 py-20 sm:py-24">
+        <section id="projects" className="full-only scroll-mt-28 py-20 sm:py-24">
           <Reveal>
             <SectionLabel meta={String(projects.length).padStart(2, "0")}>
               projects
@@ -62,7 +83,7 @@ export default function Home() {
               className="group mt-12 block rounded-2xl border border-accent/40 bg-raised p-6 transition-colors duration-300 hover:border-accent sm:p-8"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="rounded-full border border-accent/40 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
+                <span className="rounded-full border border-accent/40 px-2.5 py-0.5 font-mono text-[11px] text-accent">
                   featured
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs text-mut transition-colors group-hover:text-accent">
@@ -106,7 +127,7 @@ export default function Home() {
         </section>
 
         {/* ------------------------------------------------------------ */}
-        <section id="skills" className="scroll-mt-28 py-20 sm:py-24">
+        <section id="skills" className="full-only scroll-mt-28 py-20 sm:py-24">
           <Reveal>
             <SectionLabel>skills</SectionLabel>
           </Reveal>
@@ -115,7 +136,7 @@ export default function Home() {
             {skills.map((group) => (
               <Reveal key={group.label}>
                 <div className="grid grid-cols-1 items-baseline gap-x-8 gap-y-2 sm:grid-cols-[10rem_1fr]">
-                  <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
+                  <h3 className="font-mono text-xs text-faint">
                     {group.label}
                   </h3>
                   <p className="text-[15px] leading-relaxed text-mut">
@@ -157,8 +178,8 @@ export default function Home() {
                 <span className="mx-2 text-faint">·</span>
                 <span className="text-fg">GPA {education.gpa}</span>
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-mut">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
+              <p className="full-only mt-4 text-sm leading-relaxed text-mut">
+                <span className="font-mono text-xs text-faint">
                   Coursework{" "}
                 </span>
                 <span className="ml-1">{education.coursework}</span>
@@ -204,7 +225,7 @@ export default function Home() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-5 py-8 font-mono text-xs text-faint sm:px-8">
           <span>© {new Date().getFullYear()} Niraj Dhakal</span>
-          <span>built with ❤️</span>
+          <span>Next.js · Tailwind</span>
         </div>
       </footer>
     </div>
@@ -220,17 +241,6 @@ function Hero() {
     <section className="flex min-h-[92svh] items-center pb-16 pt-32">
       <div className="grid w-full grid-cols-1 items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-8">
         <div>
-          {/* <p
-            className="intro inline-flex items-center gap-2.5 rounded-full border border-line bg-raised py-1.5 pl-3 pr-4 font-mono text-xs text-mut"
-            style={{ "--i": 0 } as CSSProperties}
-          >
-            <span
-              className="pulse-dot h-2 w-2 rounded-full bg-ok"
-              aria-hidden
-            />
-            {profile.availability}
-          </p> */}
-
           <h1
             className="intro mt-7 font-display text-6xl font-bold leading-[0.98] tracking-[-0.03em] text-fg sm:text-7xl lg:text-8xl"
             style={{ "--i": 1 } as CSSProperties}
@@ -291,16 +301,15 @@ function Hero() {
         >
           <figure className="ticks relative m-0">
             <div className="overflow-hidden border border-line bg-well">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={profile.photo.src}
                 alt={profile.photo.alt}
+                width={1536}
+                height={2049}
+                sizes="(min-width: 640px) 288px, 256px"
+                priority
                 className="aspect-[4/5] w-64 object-cover sm:w-72"
               />
-              <figcaption className="border-t border-line bg-well px-3 py-2 font-mono text-[11px] leading-none tracking-wide text-mut">
-                {/* <span className="text-accent">img_0195.jpg</span>
-                <span className="text-faint"> — </span>the engineer in question */}
-              </figcaption>
             </div>
           </figure>
         </div>
@@ -429,7 +438,7 @@ function ProjectCard({ project }: { project: Entry }) {
       )}
 
       <details className="group/details mt-6">
-        <summary className="btn inline-flex cursor-pointer list-none items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-faint transition-colors duration-200 hover:text-accent [&::-webkit-details-marker]:hidden">
+        <summary className="btn inline-flex cursor-pointer list-none items-center gap-2 font-mono text-xs text-faint transition-colors duration-200 hover:text-accent [&::-webkit-details-marker]:hidden">
           <span
             aria-hidden
             className="inline-block transition-transform duration-200 ease-out-strong group-open/details:rotate-45"
@@ -465,6 +474,61 @@ function ProjectCard({ project }: { project: Entry }) {
             </GhostLink>
           ))}
         </div>
+      </div>
+    </article>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Recruiter view card                                                */
+/* ------------------------------------------------------------------ */
+
+function HighlightCard({ highlight: h }: { highlight: Highlight }) {
+  return (
+    <article className="rounded-2xl border border-line bg-raised p-6 sm:p-8">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 className="text-xl font-semibold tracking-tight text-fg">
+          {h.title}
+          <span className="ml-3 text-sm font-normal text-mut">{h.role}</span>
+        </h3>
+        <span className="font-mono text-xs text-faint">{h.date}</span>
+      </div>
+
+      <p className="mt-3 max-w-2xl leading-relaxed text-mut">{h.summary}</p>
+
+      <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs">
+        {h.stats.map(([v, l]) => (
+          <span key={l} className="text-faint">
+            <span className="mr-1.5 text-base text-fg">{v}</span>
+            {l}
+          </span>
+        ))}
+      </div>
+
+      <ul className="mt-5 space-y-2.5 text-[15px] leading-relaxed text-mut">
+        {h.points.map((item) => (
+          <li key={item} className="flex gap-3">
+            <span
+              aria-hidden
+              className="mt-[9px] h-px w-3 shrink-0 bg-line-bright"
+            />
+            {item}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap gap-2">
+          {h.tags.map((tag) => (
+            <Tag key={tag}>{tag}</Tag>
+          ))}
+        </div>
+        {h.link && (
+          <GhostLink href={h.link.href} small>
+            {h.link.label}
+            <ArrowUpRight width={13} height={13} />
+          </GhostLink>
+        )}
       </div>
     </article>
   );

@@ -52,7 +52,7 @@ export function ByNumDemo() {
         {MAP_ROWS.map((r, i) => (
           <div
             key={r.from}
-            className="grid grid-cols-[minmax(0,7.5rem)_16px_minmax(0,1fr)_auto] items-center gap-2 rounded-md border border-line bg-well px-2.5 py-2 font-mono text-[11.5px] transition-all duration-300"
+            className="grid grid-cols-[minmax(0,7.5rem)_16px_minmax(0,1fr)_auto] items-center gap-2 rounded-md border border-line bg-well px-2.5 py-2 font-mono text-[11.5px] transition-[opacity,transform] duration-300"
             style={{ opacity: i < shown ? 1 : 0.2, transform: i < shown ? "none" : "translateX(-6px)" }}
           >
             <span className="truncate text-fg">{r.from}</span>

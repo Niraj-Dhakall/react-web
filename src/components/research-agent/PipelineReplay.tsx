@@ -225,7 +225,7 @@ export function PipelineReplay() {
         aria-live="polite"
       >
         <div className="flex items-baseline justify-between gap-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-accent">
+          <p className="font-mono text-[11px] text-accent">
             step {step + 1}/{STEPS.length} · {cur.title}
           </p>
           <div className="flex shrink-0 items-center gap-1">
@@ -452,10 +452,10 @@ function StageRow({
       style={{ opacity: state === "idle" ? 0.5 : 1 }}
     >
       <div
-        className={`flex items-start gap-2 pt-0.5 font-mono text-[10.5px] uppercase tracking-wider ${state === "active" ? "text-fg" : "text-faint"}`}
+        className={`flex items-start gap-2 pt-0.5 font-mono text-[10.5px] ${state === "active" ? "text-fg" : "text-faint"}`}
       >
         <span
-          className={`mt-[3px] h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
+          className={`mt-[3px] h-2 w-2 shrink-0 rounded-full transition-[background-color,box-shadow] duration-300 ${
             state === "active"
               ? "bg-accent shadow-[0_0_0_4px_rgba(245,165,36,0.25)]"
               : state === "done"

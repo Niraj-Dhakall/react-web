@@ -114,12 +114,12 @@ export function WaveScheduler() {
                 <div className="relative h-6 border-l border-line">
                   {wave && (
                     <span
-                      className="absolute -inset-y-1.5 rounded bg-s1/10 transition-all duration-700 ease-out-strong"
+                      className="absolute -inset-y-1.5 rounded bg-s1/10 transition-[left,width] duration-700 ease-out-strong"
                       style={{ left: pct(wave.span[0]), width: pct(wave.span[1] - wave.span[0]) }}
                     />
                   )}
                   <span
-                    className={`absolute top-0.5 flex h-5 items-center overflow-hidden whitespace-nowrap rounded pl-1.5 font-mono text-[10px] text-white transition-all duration-700 ease-out-strong ${
+                    className={`absolute top-0.5 flex h-5 items-center overflow-hidden whitespace-nowrap rounded pl-1.5 font-mono text-[10px] text-white transition-[left,width] duration-700 ease-out-strong ${
                       r.kind === "w" ? "bg-s1" : "bg-s2"
                     }`}
                     style={{ left: pct(r.span[0]), width: `calc(${pct(r.span[1] - r.span[0])} - 2px)` }}
